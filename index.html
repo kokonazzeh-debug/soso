@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أهلاً يا سوسو ❤️ | ذكرى سنتنا الأولى</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js for 3D Neon Drawing Heart -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Google Fonts (Arabic Romantic & Modern Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        ruqaa: ['Aref Ruqaa', 'serif'],
+                    },
+                    colors: {
+                        midnight: '#07030a',
+                        velvet: '#14061b',
+                        neonPink: '#ff2a85',
+                        neonCrimson: '#ff0055',
+                        neonPurple: '#b829ea',
+                        warmGold: '#ffd166',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2.5s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glow: {
+                            '0%': { textShadow: '0 0 12px rgba(255,42,133,0.6), 0 0 24px rgba(255,0,85,0.4)' },
+                            '100%': { textShadow: '0 0 22px rgba(255,42,133,0.95), 0 0 45px rgba(255,0,85,0.8), 0 0 65px rgba(184,41,234,0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top center, #180722 0%, #09030d 55%, #050108 100%);
+            color: #fff5f9;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Neon Glow Utilities */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(255, 42, 133, 0.8),
+                         0 0 25px rgba(255, 0, 85, 0.6),
+                         0 0 45px rgba(255, 42, 133, 0.4);
+        }
+
+        .gold-text-glow {
+            text-shadow: 0 0 12px rgba(255, 209, 102, 0.55);
+        }
+
+        .neon-box {
+            background: rgba(24, 9, 34, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 42, 133, 0.28);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45),
+                        inset 0 0 20px rgba(255, 42, 133, 0.08);
+        }
+
+        .neon-box-hover {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .neon-box-hover:hover {
+            border-color: rgba(255, 42, 133, 0.75);
+            box-shadow: 0 12px 40px rgba(255, 0, 85, 0.28),
+                        inset 0 0 25px rgba(255, 42, 133, 0.16);
+            transform: translateY(-4px);
+        }
+
+        .neon-btn {
+            background: linear-gradient(135deg, rgba(255, 0, 85, 0.22), rgba(184, 41, 234, 0.22));
+            border: 1px solid rgba(255, 42, 133, 0.5);
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .neon-btn:hover, .neon-btn.active {
+            background: linear-gradient(135deg, #ff0055, #d61c79);
+            border-color: #ff85b8;
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.75), 0 0 45px rgba(255, 42, 133, 0.4);
+            transform: scale(1.03);
+            color: #ffffff;
+        }
+
+        /* Floating Hearts Background Particles */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: riseHeart linear infinite;
+        }
+
+        @keyframes riseHeart {
+            0% {
+                transform: translateY(105vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.45;
+            }
+            85% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.15) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* Equalizer Animation for Music Player */
+        .eq-bar {
+            width: 3px;
+            background: #ff2a85;
+            border-radius: 9999px;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eq 0.8s ease-in-out infinite alternate; }
+        .playing .eq-bar:nth-child(2) { animation: eq 0.5s ease-in-out infinite alternate 0.2s; }
+        .playing .eq-bar:nth-child(3) { animation: eq 0.9s ease-in-out infinite alternate 0.4s; }
+        .playing .eq-bar:nth-child(4) { animation: eq 0.6s ease-in-out infinite alternate 0.1s; }
+
+        @keyframes eq {
+            0% { height: 4px; }
+            100% { height: 18px; }
+        }
+
+        /* Smooth Reveal Animations */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07030a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #ff0055, #8a1c7c);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonPink selection:text-white">
+
+    <!-- Background Audio Element -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://files.catbox.moe/mnm1ys.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Ambient Floating Hearts Layer -->
+    <div id="ambientHearts" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Floating Romantic Music Player Pill -->
+    <div class="fixed bottom-5 left-5 z-50">
+        <button id="musicToggleBtn" onclick="toggleMusic()" aria-label="تشغيل أو إيقاف الأغنية"
+            class="neon-box flex items-center gap-3 px-4 py-3 rounded-full border border-neonPink/60 shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer group">
+            <div id="eqContainer" class="flex items-end gap-1 h-5 w-5 justify-center">
+                <span class="eq-bar h-1.5"></span>
+                <span class="eq-bar h-3"></span>
+                <span class="eq-bar h-2"></span>
+                <span class="eq-bar h-2.5"></span>
+            </div>
+            <span id="musicStatusText" class="text-xs sm:text-sm font-semibold text-pink-100 group-hover:text-white">
+                تشغيل أغنيتنا 🎵
+            </span>
+            <span id="musicPlayIcon" class="w-8 h-8 rounded-full bg-gradient-to-tr from-neonCrimson to-neonPink flex items-center justify-center text-white shadow-md">
+                ▶
+            </span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: 3D NEON DRAWING HEART & WELCOME HERO ("أهلاً يا سوسو")      -->
+    <!-- ===================================================================== -->
+    <header class="relative min-h-screen w-full flex flex-col items-center justify-between overflow-hidden pt-6 pb-10 px-4">
+        
+        <!-- Subtle Top Badge -->
+        <div class="z-20 text-center mt-2">
+            <span class="inline-block px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide bg-pink-950/50 border border-neonPink/40 text-pink-200 shadow-md">
+                ✨ 9 / 12 / 2025 — بداية أجمل حكاية ✨
+            </span>
+        </div>
+
+        <!-- 3D Three.js Canvas Container -->
+        <div id="heartCanvasContainer" class="relative w-full h-[52vh] sm:h-[58vh] max-w-4xl mx-auto z-10 cursor-grab active:cursor-grabbing flex items-center justify-center">
+            <!-- Three.js renders here -->
+            <div id="drawingHint" class="absolute bottom-2 text-xs text-pink-300/70 pointer-events-none animate-pulse">
+                ✨ اسحبي أو حرّكي القلب ثلاثي الأبعاد ✨
+            </div>
+        </div>
+
+        <!-- Grand Greeting Below the 3D Heart -->
+        <div id="heroGreeting" class="z-20 text-center max-w-2xl mx-auto -mt-4 sm:-mt-6 transition-all duration-1000">
+            <h1 class="font-ruqaa text-5xl sm:text-7xl md:text-8xl font-bold text-white neon-text animate-glow leading-tight mb-4">
+                أهلاً يا سوسو
+            </h1>
+            <p class="font-amiri text-xl sm:text-2xl md:text-3xl text-pink-200/95 leading-relaxed mb-6">
+                كل سنة وإنتِ نبض قلبي، وأجمل صدفة كتبتها الأقدار لي ❤️
+            </p>
+
+            <!-- Action Buttons to Start Music & Scroll -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#counterSection" onclick="ensureMusicPlays()"
+                   class="neon-btn px-7 py-3.5 rounded-full font-bold text-base sm:text-lg text-white flex items-center gap-2 shadow-xl cursor-pointer">
+                    <span>ابدأي رحلتنا</span>
+                    <span class="text-xl animate-bounce">↓</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: LIVE RELATIONSHIP COUNTER (SINCE 9/12/2025)                -->
+    <!-- ===================================================================== -->
+    <section id="counterSection" class="reveal-section relative z-10 py-20 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="neon-box rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
+            <!-- Decorative Glow Orb -->
+            <div class="absolute -top-24 -right-24 w-56 h-56 bg-neonPink/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-neonPurple/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <span class="inline-block text-warmGold font-semibold text-sm sm:text-base mb-2 tracking-wider">
+                ⏳ عدّاد حكايتنا المستمرة
+            </span>
+            <h2 class="font-amiri text-3xl sm:text-5xl font-bold text-white mb-3 neon-text">
+                منذ يوم 9 / 12 / 2025
+            </h2>
+            <p class="text-pink-200/85 text-base sm:text-lg max-w-xl mx-auto mb-10">
+                وكل ثانية بتعدّي وإنتِ معايا بتزيد في قلبي غلاوة وحب ملوش نهاية...
+            </p>
+
+            <!-- Counter Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+                <!-- Days -->
+                <div class="bg-black/40 border border-neonPink/40 rounded-2xl p-5 sm:p-6 shadow-inner flex flex-col items-center justify-center">
+                    <span id="countDays" class="text-4xl sm:text-5xl md:text-6xl font-black text-white neon-text font-cairo">365</span>
+                    <span class="text-pink-300 font-semibold text-sm sm:text-base mt-2">يوم من الحب</span>
+                </div>
+                <!-- Hours -->
+                <div class="bg-black/40 border border-neonPink/40 rounded-2xl p-5 sm:p-6 shadow-inner flex flex-col items-center justify-center">
+                    <span id="countHours" class="text-4xl sm:text-5xl md:text-6xl font-black text-white neon-text font-cairo">00</span>
+                    <span class="text-pink-300 font-semibold text-sm sm:text-base mt-2">ساعة</span>
+                </div>
+                <!-- Minutes -->
+                <div class="bg-black/40 border border-neonPink/40 rounded-2xl p-5 sm:p-6 shadow-inner flex flex-col items-center justify-center">
+                    <span id="countMinutes" class="text-4xl sm:text-5xl md:text-6xl font-black text-white neon-text font-cairo">00</span>
+                    <span class="text-pink-300 font-semibold text-sm sm:text-base mt-2">دقيقة</span>
+                </div>
+                <!-- Seconds -->
+                <div class="bg-black/40 border border-neonPink/40 rounded-2xl p-5 sm:p-6 shadow-inner flex flex-col items-center justify-center">
+                    <span id="countSeconds" class="text-4xl sm:text-5xl md:text-6xl font-black text-warmGold gold-text-glow font-cairo">00</span>
+                    <span class="text-pink-300 font-semibold text-sm sm:text-base mt-2">ثانية</span>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-pink-500/20">
+                <p id="totalDaysCaption" class="font-amiri text-xl sm:text-2xl text-pink-100">
+                    سنة كاملة من الدفء، والضحك، وأجمل الذكريات معكِ يا سوسو ❤️
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: ROMANTIC PHOTO GALLERY (5 SPECIFIED PHOTOS)                -->
+    <!-- ===================================================================== -->
+    <section id="gallerySection" class="reveal-section relative z-10 py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-warmGold text-sm sm:text-base font-semibold">📸 لحظاتنا الحلوة</span>
+            <h2 class="font-amiri text-3xl sm:text-5xl font-bold text-white mt-2 neon-text">
+                ذكريات محفورة في القلب
+            </h2>
+            <p class="text-pink-200/80 mt-3 text-sm sm:text-base">
+                اضغطي على أي صورة لتكبيرها وتأمل تفاصيلها الجميلة ✨
+            </p>
+        </div>
+
+        <!-- Responsive Photo Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Photo 1 -->
+            <div onclick="openLightbox('https://i.ibb.co/XfzY0gJB/IMG-20261204-WA0095.jpg', '❤️')"
+                 class="neon-box neon-box-hover rounded-3xl p-3.5 cursor-pointer group overflow-hidden">
+                <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-pink-950/40">
+                    <img src="https://i.ibb.co/XfzY0gJB/IMG-20261204-WA0095.jpg"
+                         alt="ذكرى جميلة مع سوسو 1"
+                         onerror="this.src='https://placehold.co/600x750/1a0826/ff2a85?text=Soso+%E2%9D%A4%EF%B8%8F'"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between">
+                        <span class="font-amiri text-lg sm:text-xl text-white font-bold">❤️</span>
+                        <span class="w-9 h-9 rounded-full bg-neonPink/80 flex items-center justify-center text-white text-sm shadow-lg">🔍</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div onclick="openLightbox('https://i.ibb.co/CsJHRNhD/IMG-20261204-WA0094.jpg', '✨')"
+                 class="neon-box neon-box-hover rounded-3xl p-3.5 cursor-pointer group overflow-hidden">
+                <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-pink-950/40">
+                    <img src="https://i.ibb.co/CsJHRNhD/IMG-20261204-WA0094.jpg"
+                         alt="ذكرى جميلة مع سوسو 2"
+                         onerror="this.src='https://placehold.co/600x750/1a0826/ff2a85?text=Soso+%E2%9D%A4%EF%B8%8F'"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between">
+                        <span class="font-amiri text-lg sm:text-xl text-white font-bold">✨</span>
+                        <span class="w-9 h-9 rounded-full bg-neonPink/80 flex items-center justify-center text-white text-sm shadow-lg">🔍</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div onclick="openLightbox('https://i.ibb.co/XkyddbRR/IMG-20261204-WA0097.jpg', '💖')"
+                 class="neon-box neon-box-hover rounded-3xl p-3.5 cursor-pointer group overflow-hidden">
+                <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-pink-950/40">
+                    <img src="https://i.ibb.co/XkyddbRR/IMG-20261204-WA0097.jpg"
+                         alt="ذكرى جميلة مع سوسو 3"
+                         onerror="this.src='https://placehold.co/600x750/1a0826/ff2a85?text=Soso+%E2%9D%A4%EF%B8%8F'"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between">
+                        <span class="font-amiri text-lg sm:text-xl text-white font-bold">💖</span>
+                        <span class="w-9 h-9 rounded-full bg-neonPink/80 flex items-center justify-center text-white text-sm shadow-lg">🔍</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo 4 -->
+            <div onclick="openLightbox('https://i.ibb.co/tPYPjsbF/IMG-20261204-WA0096.jpg', '🌸')"
+                 class="neon-box neon-box-hover rounded-3xl p-3.5 cursor-pointer group overflow-hidden lg:col-start-1 lg:translate-x-0">
+                <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-pink-950/40">
+                    <img src="https://i.ibb.co/tPYPjsbF/IMG-20261204-WA0096.jpg"
+                         alt="ذكرى جميلة مع سوسو 4"
+                         onerror="this.src='https://placehold.co/600x750/1a0826/ff2a85?text=Soso+%E2%9D%A4%EF%B8%8F'"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between">
+                        <span class="font-amiri text-lg sm:text-xl text-white font-bold">🌸</span>
+                        <span class="w-9 h-9 rounded-full bg-neonPink/80 flex items-center justify-center text-white text-sm shadow-lg">🔍</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo 5 -->
+            <div onclick="openLightbox('https://i.ibb.co/9KDXzG4/IMG-20261204-WA0093.jpg', '💍')"
+                 class="neon-box neon-box-hover rounded-3xl p-3.5 cursor-pointer group overflow-hidden sm:col-span-2 lg:col-span-2">
+                <div class="relative aspect-[4/5] sm:aspect-[16/10] w-full rounded-2xl overflow-hidden bg-pink-950/40">
+                    <img src="https://i.ibb.co/9KDXzG4/IMG-20261204-WA0093.jpg"
+                         alt="ذكرى جميلة مع سوسو 5"
+                         onerror="this.src='https://placehold.co/800x600/1a0826/ff2a85?text=Soso+%E2%9D%A4%EF%B8%8F'"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between">
+                        <span class="font-amiri text-xl sm:text-2xl text-white font-bold">💍</span>
+                        <span class="w-9 h-9 rounded-full bg-neonPink/80 flex items-center justify-center text-white text-sm shadow-lg">🔍</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: INTERACTIVE BUTTONS FOR POETRY & ROMANTIC QUOTES           -->
+    <!-- ===================================================================== -->
+    <section id="poetrySection" class="reveal-section relative z-10 py-20 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-warmGold text-sm sm:text-base font-semibold">🖋️ همسات شعرية لعيونكِ</span>
+            <h2 class="font-amiri text-3xl sm:text-5xl font-bold text-white mt-2 neon-text">
+                اضغطي على أي زر لتقرئي نبضة من قلبي
+            </h2>
+            <p class="text-pink-200/80 mt-3 text-sm sm:text-base">
+                كل زر يحمل بيتًا أو عبارة كُتبت لكِ وحدكِ يا سوسو ❤️
+            </p>
+        </div>
+
+        <!-- Interactive Quote/Poem Buttons Grid -->
+        <div id="poemButtonsGrid" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
+            <!-- Buttons injected dynamically via JS to guarantee clean state & exact text -->
+        </div>
+
+        <!-- Display Stage for Selected Poem Verse / Quote -->
+        <div class="neon-box rounded-3xl p-8 sm:p-12 text-center min-h-[220px] flex flex-col items-center justify-center relative border-2 border-neonPink/50 shadow-2xl transition-all">
+            <div class="text-neonPink/40 text-5xl font-serif absolute top-4 right-6 select-none">❝</div>
+            <div class="text-neonPink/40 text-5xl font-serif absolute bottom-2 left-6 select-none">❞</div>
+            
+            <span id="quoteBadge" class="inline-block px-4 py-1 rounded-full text-xs font-bold bg-neonPink/20 text-pink-200 border border-neonPink/40 mb-5">
+                همسة رقم 1
+            </span>
+
+            <div id="quoteDisplayArea" class="font-amiri text-2xl sm:text-4xl md:text-[2.4rem] text-white leading-relaxed sm:leading-[1.8] whitespace-pre-line font-bold transition-all duration-500">
+                مضى عامٌ، وما مضى حبّي وما فَتَرا
+                ولا رأى القلبُ غيرَ الودِّ مُدَّخَرا
+            </div>
+
+            <!-- Next / Previous Controls -->
+            <div class="flex items-center gap-4 mt-8">
+                <button onclick="prevQuote()" class="px-4 py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-neonPink/30 border border-pink-400/30 text-pink-200 transition cursor-pointer">
+                    → السابق
+                </button>
+                <button onclick="nextQuote()" class="px-4 py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-neonPink/30 border border-pink-400/30 text-pink-200 transition cursor-pointer">
+                    التالي ←
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: THREE DEDICATED HEARTFELT LETTERS (MESSAGES 1, 2, AND 3)   -->
+    <!-- ===================================================================== -->
+    <section id="lettersSection" class="reveal-section relative z-10 py-20 px-4 sm:px-6 max-w-5xl mx-auto space-y-14">
+        
+        <div class="text-center mb-8">
+            <span class="text-warmGold text-sm sm:text-base font-semibold">💌 رسائل من أعماق القلب</span>
+            <h2 class="font-amiri text-3xl sm:text-5xl font-bold text-white mt-2 neon-text">
+                كلام من قلبي لقلبكِ في عيدنا الأول
+            </h2>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- MESSAGE 1: رسالة الذكرى الأولى (Interactive Button opens Letter)  -->
+        <!-- =============================================================== -->
+        <div class="neon-box rounded-3xl p-6 sm:p-10 text-center border border-neonPink/40">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-neonCrimson to-neonPurple flex items-center justify-center text-3xl shadow-lg animate-float">
+                💌
+            </div>
+            <h3 class="font-amiri text-2xl sm:text-4xl font-bold text-white mb-3">
+                رسالة ذكرى سنتنا الأولى
+            </h3>
+            <p class="text-pink-200/80 text-sm sm:text-base mb-6 max-w-lg mx-auto">
+                رسالة طويلة من قلبي ليكي بمناسبة إننا كملنا سنة كاملة مع بعض... اضغطي على الزر لفتحها ❤️
+            </p>
+            
+            <button id="btnLetter1" onclick="toggleLetter('letter1Content', 'btnLetter1', 'افتحي الرسالة ❤️', 'إغلاق الرسالة ✕')"
+                class="neon-btn px-8 py-4 rounded-full font-bold text-base sm:text-lg text-white inline-flex items-center gap-3 cursor-pointer">
+                <span>افتحي الرسالة ❤️</span>
+            </button>
+
+            <!-- Collapsible Full Letter 1 -->
+            <div id="letter1Content" class="hidden mt-8 text-right bg-black/50 border border-neonPink/35 rounded-2xl p-6 sm:p-10 shadow-inner transition-all duration-500">
+                <div class="font-amiri text-xl sm:text-2xl text-pink-50 leading-[2] sm:leading-[2.15] space-y-5">
+                    <p>يا أجمل صدفة وأحلى اختيار وأحنّ نصيب، النهارده مش مجرد يوم عادي بالنسبالي، النهارده يوم من الأيام اللي هتفضل محفورة جوايا مهما عدى من العمر. النهارده كملنا سنة كاملة مع بعض، سنة وأنا كل يوم فيها باكتشف إن اختياري ليكي كان من أجمل الاختيارات اللي أخدتها في حياتي.</p>
+                    <p>عارفة؟ أنا مش عارف أبدأ منين ولا أقول إيه، لأن مهما كتبت ومهما حاولت أوصفلك مكانتك عندي، هفضل حاسس إن الكلام أقل بكتير من اللي جوايا. سنة كاملة مش معناها 365 يوم وخلاص، دي أيام اتجمعت فيها ضحكاتنا وكلامنا وهزارنا وذكرياتنا وكل التفاصيل الصغيرة اللي يمكن تكون عادية بالنسبالك، لكنها عندي حاجات غالية جدًا.</p>
+                    <p>أنا بحبك في كل حالاتك، بحبك وإنتِ مبسوطة، وإنتِ بتضحكي، وإنتِ بتحكيلي عن يومك، وإنتِ بتتدلعي، وبحب كل تفصيلة في شخصيتك وروحك.</p>
+                    <p>أنا مش عايز أقولك إن السنة دي كانت مثالية، لأن مفيش علاقة مفيهاش أيام صعبة ولا اختلافات، بس اللي أنا متأكد منه إن كل يوم عدى كان بيزود جوايا سبب جديد يخليني أحبك وأقدّر وجودك أكتر.</p>
+                    <p>نفسي نحتفل بذكريات أكتر من دي بكتير، نفسي ييجي يوم نفتكر فيه السنة الأولى ونضحك ونقول فاكرة لما كنا لسه في أول الحكاية؟ نفسي نشوف أحلامنا وهي بتتحقق واحدة واحدة.</p>
+                    <p>كل سنة وإنتِ حبيبتي، وكل سنة وإنتِ أجمل تفاصيل أيامي.</p>
+                    <p class="text-warmGold font-bold text-2xl sm:text-3xl pt-2">سنة أولى في حكايتنا خلصت، وأنا لسه عندي عمر كامل نفسي أعيشه معاكي. ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- MESSAGE 2 & MESSAGE 3: Two Dedicated Side-by-Side/Stacked Cards -->
+        <!-- =============================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            
+            <!-- MESSAGE 2: حكايتك مع قلبي -->
+            <div class="neon-box neon-box-hover rounded-3xl p-6 sm:p-9 border border-neonPink/40 flex flex-col justify-between">
+                <div class="text-center">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-pink-500/20 text-pink-200 border border-pink-400/30 mb-4">
+                        💖 اعتراف خاص
+                    </span>
+                    <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-white mb-3">
+                        إنتِ إيه حكايتك مع قلبي؟
+                    </h3>
+                    <p class="text-pink-200/80 text-sm sm:text-base mb-6">
+                        كلمات طالعة من قلبي عشان أقولك إزاي بتغيّري يومي وحياتي كلها...
+                    </p>
+                    <button id="btnLetter2" onclick="toggleLetter('letter2Content', 'btnLetter2', 'اقرئي الرسالة الثانية 💕', 'إخفاء الرسالة ✕')"
+                        class="neon-btn px-6 py-3 rounded-full font-bold text-sm sm:text-base text-white inline-flex items-center gap-2 cursor-pointer">
+                        <span>اقرئي الرسالة الثانية 💕</span>
+                    </button>
+                </div>
+
+                <div id="letter2Content" class="hidden mt-7 text-right bg-black/50 border border-neonPink/35 rounded-2xl p-5 sm:p-7 shadow-inner">
+                    <div class="font-amiri text-lg sm:text-xl text-pink-50 leading-[1.95] space-y-4">
+                        <p>هو أنا ينفع أعدّي اليوم ده من غير ما أقولك إنك أجمل حاجة حصلتلي؟ طب ينفع أحتفل بسنة كاملة معاكي من غير ما أقولك إني كل يوم بشوف فيكي حاجة تخليني أحبك أكتر؟</p>
+                        <p>يا بنتي إنتِ إيه حكايتك مع قلبي؟ إزاي قدرتي تبقي بكل الجمال ده؟ إزاي ضحكتك ليها القدرة إنها تغيّر مود يوم كامل؟ وإزاي عيونك فيها كل الحلاوة دي؟ وإزاي كلامك ودلعك وطريقتك وكل تفصيلة فيكي قادرين يخلوني أفضل واقع في حبك كل يوم؟</p>
+                        <p>أنا بحبك بطريقة مش عارف أحطها في جملة، بحب تفاصيلك قبل مميزاتك، وبحب روحك قبل أي حاجة.</p>
+                        <p>ولو رجع بيا الزمن لأول يوم في حكايتنا، هختار أتعرف عليكي تاني، وأبدأ معاكي من الأول، وأعيش كل تفصيلة من جديد.</p>
+                        <p class="text-warmGold font-bold text-xl sm:text-2xl pt-2">يا حبيبتي، إنتِ مش محتاجة مناسبة عشان تعرفي إنك جميلة، بس النهارده فرصة أقولك فيها إن السنة دي كلها كانت من أجمل سنين عمري. ❤️</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGE 3: وعد المستقبل والسنين الجاية -->
+            <div class="neon-box neon-box-hover rounded-3xl p-6 sm:p-9 border border-neonPink/40 flex flex-col justify-between">
+                <div class="text-center">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-warmGold border border-amber-400/30 mb-4">
+                        ✨ وعد المستقبل
+                    </span>
+                    <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-white mb-3">
+                        بكرة وبعده والسنين اللي جاية
+                    </h3>
+                    <p class="text-pink-200/80 text-sm sm:text-base mb-6">
+                        أحلامنا، بيتنا، ووعدي ليكي إننا نكمل العمر كله إيد في إيد...
+                    </p>
+                    <button id="btnLetter3" onclick="toggleLetter('letter3Content', 'btnLetter3', 'اقرئي وعدي ليكي 💍', 'إخفاء الرسالة ✕')"
+                        class="neon-btn px-6 py-3 rounded-full font-bold text-sm sm:text-base text-white inline-flex items-center gap-2 cursor-pointer">
+                        <span>اقرئي وعدي ليكي 💍</span>
+                    </button>
+                </div>
+
+                <div id="letter3Content" class="hidden mt-7 text-right bg-black/50 border border-neonPink/35 rounded-2xl p-5 sm:p-7 shadow-inner">
+                    <div class="font-amiri text-lg sm:text-xl text-pink-50 leading-[1.95] space-y-4">
+                        <p>أنا مش بحبك عشان النهارده بس، أنا بحبك وبفكر في بكرة وبعده والسنين اللي لسه جاية.</p>
+                        <p>نفسي في يوم يبقى عندنا بيتنا وتفاصيلنا وحياتنا اللي بنبنيها سوا، نفسي أرجع من يوم طويل وألاقيكي أول حد أحكيله، ونضحك على حاجات محدش غيرنا هيفهمها، ونفتكر بدايتنا ونحكي عن حكاية بدأت من سنة وكبرت يوم ورا يوم.</p>
+                        <p>نفسي أشوفك بتكبري وتنجحي وتحققي كل اللي بتحلمي بيه، وأكون جنبك في كل خطوة. أنا نفسي أكون شريك في أجمل فصول حياتك.</p>
+                        <p>وعد مني إني أفضل أحاول أكون أحسن، وأتعلم إزاي أحبك بالطريقة اللي تريح قلبك، وأسمعك وأفهمك وأحترمك.</p>
+                        <p class="text-warmGold font-bold text-xl sm:text-2xl pt-2">أنا مش عايز سنة جديدة معاكي وبس، أنا نفسي في عمر جديد كل يوم وإنتِ فيه. ❤️</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: ROMANTIC CLOSING FOOTER                                    -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-10 mt-16 pt-16 pb-28 px-4 text-center border-t border-neonPink/25 bg-gradient-to-t from-black via-velvet/70 to-transparent">
+        <div class="max-w-3xl mx-auto">
+            <div class="inline-block text-4xl sm:text-5xl mb-5 animate-pulse">❤️</div>
+            <p class="font-amiri text-2xl sm:text-4xl md:text-5xl font-bold text-white neon-text leading-relaxed">
+                سنة واحدة معكِ، وكأن قلبي عرف معنى الحياة من جديد. ❤️
+            </p>
+            <p class="text-pink-300/60 text-xs sm:text-sm mt-8 font-cairo">
+                صُنع بكل الحب من أجل سوسو • 9 / 12 / 2025
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- IMAGE LIGHTBOX MODAL                                                  -->
+    <!-- ===================================================================== -->
+    <div id="photoLightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full neon-box rounded-3xl p-3 sm:p-4 text-center">
+            <button onclick="closeLightbox()" class="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-neonCrimson text-white font-bold shadow-lg hover:scale-110 transition cursor-pointer flex items-center justify-center">
+                ✕
+            </button>
+            <img id="lightboxImg" src="" alt="صورة مكبرة" class="max-h-[75vh] w-auto mx-auto rounded-2xl object-contain">
+            <p id="lightboxCaption" class="font-amiri text-xl sm:text-2xl text-white mt-4 mb-1 font-bold"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC: 3D NEON HEART, COUNTER, QUOTES, AUDIO & LETTERS     -->
+    <!-- ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. ALL POETRY VERSES & ROMANTIC QUOTES DATA (EXACT USER TEXTS)
+         * ------------------------------------------------------------------- */
+        const romanticQuotes = [
+            {
+                label: "البيت الأول",
+                text: "مضى عامٌ، وما مضى حبّي وما فَتَرا\nولا رأى القلبُ غيرَ الودِّ مُدَّخَرا"
+            },
+            {
+                label: "البيت الثاني",
+                text: "أتيتِ كالفجرِ، لا أدري أكنتِ رؤىً\nأم كنتِ أجملَ ما في العمرِ قد حَضَرا"
+            },
+            {
+                label: "البيت الثالث",
+                text: "فصارَ صوتُكِ في أيّاميَ أغنيةً\nوصارَ قربُكِ للأرواحِ مُنتَظَرا"
+            },
+            {
+                label: "البيت الرابع",
+                text: "أحببتُ فيكِ حديثًا لا نهايةَ لهُ\nوروحَ قلبٍ إذا ما ضاقَ بي صَبَرا"
+            },
+            {
+                label: "البيت الخامس",
+                text: "فإن سألتِ فؤادي عن أمانيهِ\nقال: البقاءُ بقربِ الحبِّ مُنتَظَرا"
+            },
+            {
+                label: "البيت السادس",
+                text: "عامٌ مضى، وأمامَ العمرِ متّسعٌ\nللحلمِ، للعهدِ، للأيامِ إن حَضَرا"
+            },
+            {
+                label: "البيت السابع",
+                text: "فكوني حكايةَ عمري ما حييتُ، ولا\nأريدُ من العمرِ إلا أن نُكَمِّلَهُ مَعًا."
+            },
+            {
+                label: "همسة حب ١",
+                text: "لم تكن سنة مرت، بل كانت سنة امتلأت بكِ."
+            },
+            {
+                label: "همسة حب ٢",
+                text: "عامٌ من الحب، وما زلتُ أراكِ أجمل بداياتي."
+            },
+            {
+                label: "همسة حب ٣",
+                text: "لو كان للعمر اختيار، لاخترتكِ في كل مرة."
+            },
+            {
+                label: "همسة حب ٤",
+                text: "سنة أولى من حكاية أتمنى ألا يكون لها آخر."
+            }
+        ];
+
+        let currentQuoteIndex = 0;
+
+        function initPoemButtons() {
+            const grid = document.getElementById('poemButtonsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            romanticQuotes.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `quoteBtn_${index}`;
+                btn.className = `neon-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-pink-100 cursor-pointer ${index === 0 ? 'active' : ''}`;
+                btn.innerHTML = `✨ ${item.label}`;
+                btn.onclick = () => selectQuote(index);
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectQuote(index) {
+            currentQuoteIndex = index;
+            const display = document.getElementById('quoteDisplayArea');
+            const badge = document.getElementById('quoteBadge');
+
+            // Update active button styling
+            romanticQuotes.forEach((_, idx) => {
+                const b = document.getElementById(`quoteBtn_${idx}`);
+                if (b) {
+                    if (idx === index) b.classList.add('active');
+                    else b.classList.remove('active');
+                }
+            });
+
+            // Smooth fade transition
+            display.style.opacity = '0';
+            display.style.transform = 'translateY(8px)';
+
+            setTimeout(() => {
+                badge.textContent = `💖 ${romanticQuotes[index].label}`;
+                display.textContent = romanticQuotes[index].text;
+                display.style.opacity = '1';
+                display.style.transform = 'translateY(0)';
+            }, 220);
+
+            ensureMusicPlays();
+        }
+
+        function nextQuote() {
+            const next = (currentQuoteIndex + 1) % romanticQuotes.length;
+            selectQuote(next);
+        }
+
+        function prevQuote() {
+            const prev = (currentQuoteIndex - 1 + romanticQuotes.length) % romanticQuotes.length;
+            selectQuote(prev);
+        }
+
+        /* -------------------------------------------------------------------
+         * 2. TOGGLE LETTERS / MESSAGES
+         * ------------------------------------------------------------------- */
+        function toggleLetter(contentId, btnId, openText, closeText) {
+            const content = document.getElementById(contentId);
+            const btn = document.getElementById(btnId);
+            if (!content || !btn) return;
+
+            const isHidden = content.classList.contains('hidden');
+            if (isHidden) {
+                content.classList.remove('hidden');
+                btn.querySelector('span').textContent = closeText;
+                btn.classList.add('active');
+                setTimeout(() => {
+                    content.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            } else {
+                content.classList.add('hidden');
+                btn.querySelector('span').textContent = openText;
+                btn.classList.remove('active');
+            }
+
+            ensureMusicPlays();
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. LIVE RELATIONSHIP COUNTER SINCE DECEMBER 9, 2025
+         * ------------------------------------------------------------------- */
+        function updateRelationshipCounter() {
+            // Start date: December 9, 2025 at 00:00:00
+            const startDate = new Date(2025, 11, 9, 0, 0, 0); // Month is 0-indexed (11 = December)
+            const now = new Date();
+            let diffMs = now - startDate;
+
+            if (diffMs < 0) diffMs = 0;
+
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const days = Math.floor(totalSeconds / (3600 * 24));
+            const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            document.getElementById('countDays').textContent = days;
+            document.getElementById('countHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('countMinutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('countSeconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. MUSIC PLAYER CONTROLLER
+         * ------------------------------------------------------------------- */
+        let isMusicPlaying = false;
+        let userManuallyPaused = false;
+
+        function updateMusicUI(playing) {
+            isMusicPlaying = playing;
+            const eq = document.getElementById('eqContainer');
+            const statusText = document.getElementById('musicStatusText');
+            const playIcon = document.getElementById('musicPlayIcon');
+
+            if (playing) {
+                eq.classList.add('playing');
+                statusText.textContent = 'أغنيتنا شغالة ❤️';
+                playIcon.textContent = '⏸';
+            } else {
+                eq.classList.remove('playing');
+                statusText.textContent = 'تشغيل أغنيتنا 🎵';
+                playIcon.textContent = '▶';
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            if (!audio) return;
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    userManuallyPaused = false;
+                    updateMusicUI(true);
+                }).catch(err => console.warn('Audio play blocked:', err));
+            } else {
+                audio.pause();
+                userManuallyPaused = true;
+                updateMusicUI(false);
+            }
+        }
+
+        function ensureMusicPlays() {
+            const audio = document.getElementById('bgMusic');
+            if (!audio || userManuallyPaused || !audio.paused) return;
+
+            audio.play().then(() => {
+                updateMusicUI(true);
+            }).catch(() => {
+                // Browser requires explicit click; button remains ready
+            });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. PHOTO LIGHTBOX MODAL
+         * ------------------------------------------------------------------- */
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('photoLightbox');
+            const img = document.getElementById('lightboxImg');
+            const cap = document.getElementById('lightboxCaption');
+
+            img.src = src;
+            cap.textContent = caption;
+            modal.classList.remove('hidden');
+            ensureMusicPlays();
+        }
+
+        function closeLightbox() {
+            document.getElementById('photoLightbox').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. AMBIENT FLOATING HEARTS GENERATOR
+         * ------------------------------------------------------------------- */
+        function createAmbientHearts() {
+            const container = document.getElementById('ambientHearts');
+            const symbols = ['❤️', '💖', '✨', '💕'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.className = 'floating-heart';
+                span.textContent = symbols[i % symbols.length];
+                span.style.left = `${Math.random() * 100}vw`;
+                span.style.fontSize = `${12 + Math.random() * 16}px`;
+                span.style.animationDuration = `${10 + Math.random() * 14}s`;
+                span.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(span);
+            }
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. SCROLL REVEAL OBSERVER
+         * ------------------------------------------------------------------- */
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. THREE.JS 3D NEON SELF-DRAWING GLOWING HEART
+         * ------------------------------------------------------------------- */
+        function init3DNeonHeart() {
+            const container = document.getElementById('heartCanvasContainer');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+            camera.position.set(0, 0, 38);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Group holding the 3D Heart layers
+            const heartGroup = new THREE.Group();
+            scene.add(heartGroup);
+
+            // Parametric 3D Heart Curve Generator
+            function getHeartPoint(t, scale = 1, zOffset = 0) {
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+                // Add subtle 3D depth curvature
+                const z = zOffset + Math.sin(t * 2) * 1.6;
+                return new THREE.Vector3(x * scale, (y + 2.2) * scale, z);
+            }
+
+            // Create multiple layered neon ribbons for 3D volumetric glow
+            const totalPoints = 420;
+            const layers = [
+                { scale: 0.78, z: 0, color: 0xff1e7a, opacity: 1.0 },
+                { scale: 0.81, z: 0.65, color: 0xff5ca8, opacity: 0.75 },
+                { scale: 0.81, z: -0.65, color: 0xff0055, opacity: 0.75 },
+                { scale: 0.74, z: 1.1, color: 0xff85c0, opacity: 0.45 },
+                { scale: 0.74, z: -1.1, color: 0xb829ea, opacity: 0.45 }
+            ];
+
+            const lineObjects = [];
+
+            layers.forEach(layer => {
+                const points = [];
+                for (let i = 0; i <= totalPoints; i++) {
+                    const t = (i / totalPoints) * Math.PI * 2;
+                    points.push(getHeartPoint(t, layer.scale, layer.z));
+                }
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                geometry.setDrawRange(0, 0); // Starts at 0 to animate drawing!
+
+                const material = new THREE.LineBasicMaterial({
+                    color: layer.color,
+                    transparent: true,
+                    opacity: layer.opacity,
+                    blending: THREE.AdditiveBlending
+                });
+
+                const line = new THREE.Line(geometry, material);
+                heartGroup.add(line);
+                lineObjects.push(line);
+            });
+
+            // Glowing Neon Particle Trail along the 3D Heart Volume
+            const heartParticleCount = 900;
+            const particlePositions = new Float32Array(heartParticleCount * 3);
+            const particleColors = new Float32Array(heartParticleCount * 3);
+
+            const colorPink = new THREE.Color(0xff2a85);
+            const colorCrimson = new THREE.Color(0xff0055);
+            const colorGold = new THREE.Color(0xffd166);
+
+            for (let i = 0; i < heartParticleCount; i++) {
+                const t = (i / heartParticleCount) * Math.PI * 2;
+                const spread = (Math.random() - 0.5) * 1.8;
+                const depth = (Math.random() - 0.5) * 3.4;
+                const pt = getHeartPoint(t, 0.79 + spread * 0.03, depth);
+
+                particlePositions[i * 3] = pt.x + (Math.random() - 0.5) * 0.5;
+                particlePositions[i * 3 + 1] = pt.y + (Math.random() - 0.5) * 0.5;
+                particlePositions[i * 3 + 2] = pt.z;
+
+                const chosenColor = i % 15 === 0 ? colorGold : (i % 2 === 0 ? colorPink : colorCrimson);
+                particleColors[i * 3] = chosenColor.r;
+                particleColors[i * 3 + 1] = chosenColor.g;
+                particleColors[i * 3 + 2] = chosenColor.b;
+            }
+
+            const particlesGeo = new THREE.BufferGeometry();
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+            particlesGeo.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+            particlesGeo.setDrawRange(0, 0);
+
+            // Soft circular glow sprite texture generated via canvas
+            const spriteCanvas = document.createElement('canvas');
+            spriteCanvas.width = 64;
+            spriteCanvas.height = 64;
+            const sCtx = spriteCanvas.getContext('2d');
+            const grad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255,255,255,1)');
+            grad.addColorStop(0.3, 'rgba(255,100,170,0.85)');
+            grad.addColorStop(0.7, 'rgba(255,0,85,0.25)');
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, 64, 64);
+            const particleTexture = new THREE.CanvasTexture(spriteCanvas);
+
+            const particlesMat = new THREE.PointsMaterial({
+                size: 0.85,
+                map: particleTexture,
+                vertexColors: true,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+
+            const heartParticles = new THREE.Points(particlesGeo, particlesMat);
+            heartGroup.add(heartParticles);
+
+            // Glowing Drawing Tip Spark (the pen tip drawing the neon heart)
+            const tipGeo = new THREE.SphereGeometry(0.55, 16, 16);
+            const tipMat = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.95
+            });
+            const drawingTip = new THREE.Mesh(tipGeo, tipMat);
+            heartGroup.add(drawingTip);
+
+            // Ambient 3D Starfield Dust around the heart
+            const starCount = 240;
+            const starPos = new Float32Array(starCount * 3);
+            for (let i = 0; i < starCount; i++) {
+                starPos[i * 3] = (Math.random() - 0.5) * 65;
+                starPos[i * 3 + 1] = (Math.random() - 0.5) * 45;
+                starPos[i * 3 + 2] = (Math.random() - 0.5) * 40;
+            }
+            const starGeo = new THREE.BufferGeometry();
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+            const starMat = new THREE.PointsMaterial({
+                size: 0.45,
+                map: particleTexture,
+                color: 0xff7eb9,
+                transparent: true,
+                opacity: 0.65,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            const starField = new THREE.Points(starGeo, starMat);
+            scene.add(starField);
+
+            // Interactive Mouse & Touch Drag Rotation
+            let isDragging = false;
+            let previousMouseX = 0;
+            let previousMouseY = 0;
+            let targetRotationY = 0;
+            let targetRotationX = 0;
+
+            const onPointerDown = (clientX, clientY) => {
+                isDragging = true;
+                previousMouseX = clientX;
+                previousMouseY = clientY;
+                ensureMusicPlays();
+            };
+
+            const onPointerMove = (clientX, clientY) => {
+                if (!isDragging) return;
+                const deltaX = clientX - previousMouseX;
+                const deltaY = clientY - previousMouseY;
+                targetRotationY += deltaX * 0.008;
+                targetRotationX += deltaY * 0.005;
+                targetRotationX = Math.max(-0.6, Math.min(0.6, targetRotationX));
+                previousMouseX = clientX;
+                previousMouseY = clientY;
+            };
+
+            const onPointerUp = () => {
+                isDragging = false;
+            };
+
+            renderer.domElement.addEventListener('mousedown', e => onPointerDown(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => onPointerMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onPointerUp);
+
+            renderer.domElement.addEventListener('touchstart', e => {
+                if (e.touches.length > 0) {
+                    onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            renderer.domElement.addEventListener('touchmove', e => {
+                if (e.touches.length > 0) {
+                    onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            renderer.domElement.addEventListener('touchend', onPointerUp);
+
+            // Responsive Resize Handler
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                const newW = container.clientWidth;
+                const newH = container.clientHeight;
+                camera.aspect = newW / newH;
+                camera.updateProjectionMatrix();
+                renderer.setSize(newW, newH);
+            });
+
+            // Animation Loop
+            let drawProgress = 0; // 0 to 1
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsed = clock.getElapsedTime();
+
+                // Step 1: Animate the neon heart drawing itself smoothly
+                if (drawProgress < 1) {
+                    drawProgress = Math.min(1, drawProgress + 0.0065);
+                    const currentLineCount = Math.floor(drawProgress * totalPoints);
+                    const currentParticleCount = Math.floor(drawProgress * heartParticleCount);
+
+                    lineObjects.forEach(line => {
+                        line.geometry.setDrawRange(0, currentLineCount);
+                    });
+                    particlesGeo.setDrawRange(0, currentParticleCount);
+
+                    // Move glowing tip along the drawing path
+                    const tipAngle = drawProgress * Math.PI * 2;
+                    const tipPos = getHeartPoint(tipAngle, 0.79, 0);
+                    drawingTip.position.copy(tipPos);
+                    drawingTip.scale.setScalar(1 + Math.sin(elapsed * 20) * 0.25);
+                } else {
+                    // Once drawn, orbit the glowing spark gently around the heart outline
+                    const orbitAngle = (elapsed * 0.9) % (Math.PI * 2);
+                    const tipPos = getHeartPoint(orbitAngle, 0.79, 0);
+                    drawingTip.position.copy(tipPos);
+                    drawingTip.scale.setScalar(0.8 + Math.sin(elapsed * 12) * 0.2);
+
+                    // Gentle romantic heartbeat pulse
+                    const beat = 1 + Math.pow(Math.sin(elapsed * 2.6), 4) * 0.065;
+                    heartGroup.scale.set(beat, beat, beat);
+                }
+
+                // Smooth 3D rotation
+                if (!isDragging) {
+                    targetRotationY += 0.006;
+                }
+                heartGroup.rotation.y += (targetRotationY - heartGroup.rotation.y) * 0.08;
+                heartGroup.rotation.x += (targetRotationX - heartGroup.rotation.x) * 0.08;
+
+                // Subtle starfield drift
+                starField.rotation.y = elapsed * 0.03;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. WINDOW ONLOAD INITIALIZATION
+         * ------------------------------------------------------------------- */
+        window.onload = function () {
+            init3DNeonHeart();
+            initPoemButtons();
+            updateRelationshipCounter();
+            setInterval(updateRelationshipCounter, 1000);
+            createAmbientHearts();
+            initScrollReveal();
+
+            // Attempt gentle autoplay on first user touch/click anywhere on the page
+            const unlockAudioOnce = () => {
+                ensureMusicPlays();
+                document.removeEventListener('click', unlockAudioOnce);
+                document.removeEventListener('touchstart', unlockAudioOnce);
+            };
+            document.addEventListener('click', unlockAudioOnce);
+            document.addEventListener('touchstart', unlockAudioOnce, { passive: true });
+        };
+    </script>
+</body>
+</html>
